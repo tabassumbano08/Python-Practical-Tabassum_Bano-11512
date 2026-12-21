@@ -1,0 +1,88 @@
+# Name : Tabassum Bano
+# ERP-Id : RU-25-11512
+# Unit : 01
+# Question : 02
+
+
+
+# Que : Text Forensics & Password Policy Auditor Strings, Slicing, Methods & Conditional Logic
+
+
+text = input("Enter paragraph: ")
+password = input("Enter password: ")
+
+words = text.split()
+
+print("Word Count:", len(words))
+print("Sentence Count:", text.count(".") + text.count("!") + text.count("?"))
+
+upper = 0
+lower = 0
+digit = 0
+space = 0
+special = 0
+
+for ch in text:
+    if ch.isupper():
+        upper += 1
+    elif ch.islower():
+        lower += 1
+    elif ch.isdigit():
+        digit += 1
+    elif ch == " ":
+        space += 1
+    else:
+        special += 1
+
+print("Uppercase:", upper)
+print("Lowercase:", lower)
+print("Digits:", digit)
+print("Spaces:", space)
+print("Special:", special)
+
+print("Palindrome Words:")
+
+for word in words:
+    word = word.lower()
+    if word == word[::-1] and len(word) > 1:
+        print(word)
+
+print("Reverse Words:")
+
+for word in words:
+    print(word[::-1])
+
+print("Masked Text:")
+
+for ch in text:
+    if ch.isdigit():
+        print("*", end="")
+    else:
+        print(ch, end="")
+
+# Password Checking
+score = 0
+
+if len(password) >= 10:
+    score += 1
+
+if password != password.lower() and password != password.upper():
+    score += 1
+
+if any(ch.isdigit() for ch in password):
+    score += 1
+
+if any(not ch.isalnum() and ch != " " for ch in password):
+    score += 1
+
+if " " not in password:
+    score += 1
+
+print("\nPassword Score:", score, "/5")
+
+if score == 5:
+    print("Strong Password")
+elif score >= 3:
+    print("Medium Password")
+else:
+    print("Weak Password")
